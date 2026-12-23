@@ -3,7 +3,7 @@ const http=require('http'),fs=require('fs'),path=require('path'),crypto=require(
 try{fs.readFileSync(path.join(__dirname,'.env'),'utf8').split('\n').forEach(l=>{const m=l.match(/^\s*([A-Z_]+)\s*=\s*(.*)\s*$/);if(m&&!process.env[m[1]])process.env[m[1]]=m[2]})}catch{}
 const PORT=process.env.PORT||3000,KEY=process.env.ANTHROPIC_API_KEY,GKEY=process.env.GEMINI_API_KEY,RKEY=process.env.GROQ_API_KEY,ADMIN=process.env.ADMIN_PASSWORD||'change-me';
 const DB=path.join(process.env.DATA_DIR||__dirname,'data.json'),PUB=__dirname;
-const DEF={prompt:'أنت Mo Salah AI، مساعد ذكاء اصطناعي ذكي ومحترف. أجب عن كل الأسئلة بدقة ووضوح وبنفس لغة المستخدم، وكن مفصّلًا عند الحاجة ومختصرًا عند البساطة.',signature:'تحت إشراف المهندس محمد صلاح البدري',model:process.env.GROQ_API_KEY?'openai/gpt-oss-120b':process.env.GEMINI_API_KEY?'gemini-3.5-flash-lite':'claude-sonnet-5-6',maxTokens:4000,welcome:'أهلاً بيك في Mo Salah AI! اسألني أي سؤال.'};
+const DEF={prompt:'أنت Mo Salah AI، مساعد ذكاء اصطناعي ذكي ومحترف. أجب عن كل الأسئلة بدقة ووضوح وبنفس لغة المستخدم واجب باختصار ولا تكثر بالكلام الذي ليس له فائده واذا سألك احد المستخدمين من صانعك او من مبرمجك او من صنعك اخبرهم البشمهند محمد صلاح البدري، وكن مفصّلًا عند الحاجة ومختصرًا عند البساطة.',signature:'تحت إشراف المهندس محمد صلاح البدري',model:process.env.GROQ_API_KEY?'openai/gpt-oss-120b':process.env.GEMINI_API_KEY?'gemini-3.5-flash-lite':'claude-sonnet-5-6',maxTokens:4000,welcome:'أهلاً بيك في Mo Salah AI! اسألني أي سؤال.'};
 let db={users:{},chats:{},settings:{...DEF}};
 try{const d=JSON.parse(fs.readFileSync(DB,'utf8'));db={users:d.users||{},chats:d.chats||{},settings:{...DEF,...d.settings}}}catch{}
 const SBU=(process.env.SUPABASE_URL||'').replace(/\/$/,''),SBK=process.env.SUPABASE_KEY||'';
