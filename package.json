@@ -1,1 +1,0 @@
-{"name":"mo-salah-ai","version":"1.0.0","description":"Mo Salah AI - chat + admin dashboard","main":"server.js","scripts":{"start":"node server.js"},"engines":{"node":">=18"}}
